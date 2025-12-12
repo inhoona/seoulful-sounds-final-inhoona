@@ -1,16 +1,8 @@
-/* ----------------------------
-   Traditional Korean Colors (Obangsaek)
-   ----------------------------
-   White (흰색)      #F5F5F5
-   Black (검정)      #000000
-   Blue (청색)       #0A4C9A
-   Red (적색)        #C0392B
-   Yellow (황색)     #E2B500
-   ---------------------------- */
+
 
 :root {
-    --white: #F5F5F5;
-    --black: #000000;
+    --white: #F8F8F8;
+    --black: #333333;
     --blue: #0A4C9A;
     --red: #C0392B;
     --yellow: #E2B500;
@@ -526,6 +518,100 @@ footer {
     line-height: 1.7;
     margin-bottom: 18px;
 }
+
+.page-header {
+    padding: 50px 20px 10px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 2.3rem;
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.page-header .tagline {
+    font-size: 1.1rem;
+    color: var(--black);
+}
+
+/* DOCUMENTATION LINKS: Make List Items Look Like Buttons */
+
+/* Targeting the specific list of documentation links */
+.page-section .doc-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 25px;
+}
+
+.page-section .doc-list li {
+    padding: 0; /* Remove default padding, controlled by anchor tag */
+    margin-bottom: 15px;
+    background: transparent; /* Reset background for anchor style */
+    border: none;
+    box-shadow: none;
+    transition: none;
+    border-left: none; /* Reset border from list item style */
+}
+
+/* Style the Anchor Tag (the actual button block) */
+.page-section .doc-list li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 12px;
+    
+    /* Base Button Style (White/Blue Border) */
+    background: var(--white);
+    border: 3px solid var(--blue);
+    text-decoration: none;
+    color: var(--black);
+    font-weight: 600;
+    
+    /* Button Lift/Shadow */
+    box-shadow: 6px 6px 0 0 var(--red); /* Offset shadow in Red */
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.page-section .doc-list li a:hover {
+    /* Moves up and left to show more of the shadow */
+    transform: translate(-3px, -3px);
+    border-color: var(--red); /* Change border to Red on hover */
+    
+    /* Enhanced Shadow */
+    box-shadow: 9px 9px 0 0 var(--red); 
+    color: var(--blue);
+}
+
+.page-section .doc-list li a:active {
+    /* Pressed effect */
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 var(--red);
+}
+
+/* Style the strong text (the document name) */
+.page-section .doc-list li a strong {
+    font-size: 1.15rem;
+    color: var(--blue); /* Document name in Blue */
+    transition: color 0.25s;
+}
+
+/* Style the link label (arrow) */
+.page-section .doc-list li .doc-link-label {
+    font-size: 0.9rem;
+    color: var(--red);
+    font-weight: 700;
+}
+
+/* Hover effects for text inside the button */
+.page-section .doc-list li a:hover strong {
+    color: var(--red); /* Name turns red on hover */
+}
+.page-section .doc-list li a:hover .doc-link-label {
+    color: var(--blue); /* Label turns blue on hover */
+}
+
 
 /* ----------------------------
    Contact Form Styling Improve
